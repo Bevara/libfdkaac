@@ -1,0 +1,35 @@
+{
+    "name": "libfdkaac",
+    "Format": [
+        "xHE-AAC",
+        "USAC"
+    ],
+    "version": "1.0.0",
+    "description": "xHE-AAC (USAC) decoder",
+    "filters": [
+        "fdkaacdec"
+    ],
+    "help": "This filter decodes xHE-AAC / MPEG-D USAC audio from MP4/M4A files with the Fraunhofer FDK AAC library. Loudness normalisation and DRC are off: the output is the coded signal.",
+    "support": [
+        "audio"
+    ],
+    "sources": "https://bevara.ddns.net/sources/libfdkaac.accessor",
+    "filter_source": {
+        "fdkaacdec": "dec_fdkaac.c"
+    },
+    "using": [
+        "mm_solver_1.0.1",
+        "mm_solver_1.0.2",
+        "mm_solver_1.0.3",
+        "mm_solver_1.0.4",
+        "mm_solver_1.0.5",
+        "mm_solver_1.0.6",
+        "mm_solver_1.0.7",
+        "mm_solver_1.0.8"
+    ],
+    "patents": {
+        "status": "licence-required",
+        "note": "MPEG-D USAC / xHE-AAC is covered by the Via LA AAC patent pool; the FDK licence grants no patent rights",
+        "checked": "2026-12-08"
+    }
+}
