@@ -16,7 +16,7 @@
  *  Loudness normalisation, MPEG-D DRC and the limiter are switched off: the
  *  output is the coded signal, as ffmpeg's decoder gives it. FDK's own
  *  defaults would normalise to -24 dBFS, and the page has no way to pass a
- *  filter argument (AGENTS.md, limit 8), so a playback-oriented default
+ *  filter argument (with= only names modules), so a playback-oriented default
  *  could never be turned off.
  */
 
@@ -137,8 +137,8 @@ static GF_Err fdkaacdec_configure_pid(GF_Filter *filter, GF_FilterPid *pid, Bool
 	aacDecoder_SetParam(ctx->dec, AAC_PCM_LIMITER_ENABLE, 0);
 	aacDecoder_SetParam(ctx->dec, AAC_PCM_MAX_OUTPUT_CHANNELS, FDKAAC_MAX_CH);
 
-	/* The graph is resolved from what configure_pid declares (AGENTS.md,
-	   limit 6). The config gives the output rate and channel count before any
+	/* The graph is resolved from what configure_pid declares, before any
+	   data flows. The config gives the output rate and channel count before any
 	   frame is decoded; the pid properties are the fallback, and process()
 	   corrects them if the first frame disagrees. */
 	info = aacDecoder_GetStreamInfo(ctx->dec);
